@@ -1,9 +1,9 @@
 plugins {
 	java
-	id("org.springframework.boot") version "4.1.2"
+	id("org.springframework.boot") version "4.2.1"
 	id("io.spring.dependency-management") version "1.1.7"
 	id("com.diffplug.spotless") version "7.0.4"
-    id("org.openapi.generator") version "7.27.0"
+    id("org.openapi.generator") version "7.28.0"
 }
 
 group = "com.chanakanlabs"
@@ -21,7 +21,7 @@ repositories {
 }
 
 dependencyManagement {
-    imports { mavenBom("org.springframework.modulith:spring-modulith-bom:2.1.2") }
+    imports { mavenBom("org.springframework.modulith:spring-modulith-bom:2.2.0") }
 }
 
 dependencies {
@@ -37,11 +37,11 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-session-data-redis")
 	implementation("org.springframework.boot:spring-boot-starter-validation")
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
-  implementation("org.mapstruct:mapstruct:1.6.3")
+  implementation("org.mapstruct:mapstruct:1.7.0")
 	runtimeOnly("org.flywaydb:flyway-database-postgresql")
     compileOnly("org.projectlombok:lombok")
     annotationProcessor("org.projectlombok:lombok")
-  annotationProcessor("org.mapstruct:mapstruct-processor:1.6.3")
+  annotationProcessor("org.mapstruct:mapstruct-processor:1.7.0")
   annotationProcessor("org.projectlombok:lombok-mapstruct-binding:0.2.0")
 	runtimeOnly("org.postgresql:postgresql")
 	testImplementation("org.springframework.boot:spring-boot-micrometer-tracing-test")
@@ -56,7 +56,7 @@ dependencies {
 	// Property-based tests: invariants checked over generated inputs (JUnit Platform engine).
 	testImplementation("net.jqwik:jqwik:1.10.2")
 	testImplementation("org.testcontainers:testcontainers-postgresql")
-	testImplementation("com.github.dasniko:testcontainers-keycloak:4.4.0")
+	testImplementation("com.github.dasniko:testcontainers-keycloak:4.4.1")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     testCompileOnly("org.projectlombok:lombok")
     testAnnotationProcessor("org.projectlombok:lombok")
